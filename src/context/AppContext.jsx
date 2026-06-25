@@ -443,7 +443,7 @@ export const AppProvider = ({ children }) => {
   // 5. Authentic authentication systems using localStorage
   
   // Register Account
-  const registerAccount = (email, password) => {
+  const registerAccount = (email, password, initialSetup = null) => {
     return new Promise((resolve, reject) => {
       const stored = localStorage.getItem('evgrow_users');
       const users = stored ? JSON.parse(stored) : {};
@@ -459,17 +459,53 @@ export const AppProvider = ({ children }) => {
       users[cleanEmail] = { password };
       localStorage.setItem('evgrow_users', JSON.stringify(users));
 
-      // Provision default datasets
-      localStorage.setItem(`evgrow_devices_${cleanEmail}`, JSON.stringify(DEFAULT_DEVICES_FOR_NEW_USER));
-      localStorage.setItem(`evgrow_zones_${cleanEmail}`, JSON.stringify(DEFAULT_ZONES_FOR_NEW_USER));
+      // Provision customized or default datasets
+      const initialDevices = initialSetup ? [
+        {
+          id: 'esp32_grow_1',
+          name: initialSetup.deviceName || 'My Garden ESP32',
+          wifiSsid: initialSetup.wifiSsid || 'Home_WiFi_2.4G',
+          batteryLevel: 85,
+          solarVoltage: 4.5,
+          rssi: -65,
+          lastSync: 'Just Now',
+          isOnline: true,
+          pumpFault: false
+        }
+      ] : DEFAULT_DEVICES_FOR_NEW_USER;
+
+      const initialZones = initialSetup ? [
+        {
+          id: 'zone_1',
+          deviceId: 'esp32_grow_1',
+          name: initialSetup.zoneName || 'Vegetable Bed',
+          sensorPin: initialSetup.sensorPin || 'GPIO32',
+          moisture: 45,
+          isWatering: false,
+          lastWatered: 'Never',
+          mode: 'auto',
+          thresholdDry: 35,
+          thresholdWet: 75,
+          schedule: {
+            days: ['Mon', 'Wed', 'Fri', 'Sat'],
+            time: '08:00',
+            duration: 30,
+            enabled: true
+          },
+          moistureHistory: generateMockHistory(45)
+        }
+      ] : DEFAULT_ZONES_FOR_NEW_USER;
+
+      localStorage.setItem(`evgrow_devices_${cleanEmail}`, JSON.stringify(initialDevices));
+      localStorage.setItem(`evgrow_zones_${cleanEmail}`, JSON.stringify(initialZones));
       localStorage.setItem(`evgrow_logs_${cleanEmail}`, JSON.stringify([]));
 
       // Sign In immediately
       setUser({ email: cleanEmail });
       localStorage.setItem('evgrow_active_user', JSON.stringify({ email: cleanEmail }));
 
-      setDevices(DEFAULT_DEVICES_FOR_NEW_USER);
-      setZones(DEFAULT_ZONES_FOR_NEW_USER);
+      setDevices(initialDevices);
+      setZones(initialZones);
       setLogs([]);
 
       addConsoleLog(`Account registered and logged in: ${cleanEmail}`, 'info');

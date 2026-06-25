@@ -66,12 +66,8 @@ export default function Onboarding() {
   };
 
   const handleComplete = () => {
-    // Complete registration
-    registerAccount(email, password)
-      .then(() => {
-        // Create first zone
-        const { createZone } = useApp(); // fetch latest createZone
-      })
+    // Complete registration with initial setup custom details
+    registerAccount(email, password, { deviceName, wifiSsid, zoneName, sensorPin })
       .catch(err => {
         setErrorMsg(err.message || 'Registration failed.');
         setStep(1);
