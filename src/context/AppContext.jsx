@@ -76,6 +76,9 @@ export const AppProvider = ({ children }) => {
     'MQTT broker listening for client connections...'
   ]);
 
+  // Theme state
+  const [theme, setTheme] = useState('dark');
+
   // Simulated System Clock (ticks 1 minute every 2 seconds)
   const [simClock, setSimClock] = useState({ hour: 7, minute: 58, day: 'Mon' });
   const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -94,8 +97,21 @@ export const AppProvider = ({ children }) => {
     }, 5000);
   };
 
-  // 1. Load active user session on startup
+  // Toggle Theme
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    localStorage.setItem('evgrow_theme', nextTheme);
+    document.documentElement.className = nextTheme === 'light' ? 'light-theme' : '';
+    addConsoleLog(`Theme switched to ${nextTheme.toUpperCase()}`, 'info');
+  };
+
+  // 1. Load active user session & theme on startup
   useEffect(() => {
+    const storedTheme = localStorage.getItem('evgrow_theme') || 'dark';
+    setTheme(storedTheme);
+    document.documentElement.className = storedTheme === 'light' ? 'light-theme' : '';
+
     const storedUser = localStorage.getItem('evgrow_active_user');
     if (storedUser) {
       const email = JSON.parse(storedUser).email;
@@ -758,7 +774,9 @@ export const AppProvider = ({ children }) => {
         changeTelemetryMoisture,
         toggleRainSensor,
         clearLogs,
-        formatSimTime
+        formatSimTime,
+        theme,
+        toggleTheme
       }}
     >
       {children}

@@ -8,7 +8,9 @@ export default function Settings() {
     logOutAccount,
     devices,
     provisionDevice,
-    setActiveTab
+    setActiveTab,
+    theme,
+    toggleTheme
   } = useApp();
 
   const [tempUnit, setTempUnit] = useState('Celsius');
@@ -175,13 +177,16 @@ export default function Settings() {
         background: 'var(--bg-card)',
         border: '1px solid var(--border-color)',
         borderRadius: 'var(--radius-md)',
-        padding: '14px'
+        padding: '14px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '12px'
       }}>
-        <h4 style={{ fontSize: '0.8rem', color: 'var(--accent-light)', textTransform: 'uppercase', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '600' }}>
+        <h4 style={{ fontSize: '0.8rem', color: 'var(--accent-light)', textTransform: 'uppercase', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: '600' }}>
           <Sliders size={14} />
           System Preferences
         </h4>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem', borderBottom: '1px solid rgba(255,255,255,0.02)', paddingBottom: '8px' }}>
           <span style={{ color: 'var(--text-secondary)' }}>Temperature Metrics</span>
           <select 
             value={tempUnit} 
@@ -192,6 +197,16 @@ export default function Settings() {
             <option value="Celsius">Celsius (°C)</option>
             <option value="Fahrenheit">Fahrenheit (°F)</option>
           </select>
+        </div>
+        <div className="switch-container" style={{ padding: '4px 0' }}>
+          <div className="switch-label">
+            <span className="hw-slider-name" style={{ fontSize: '0.85rem' }}>Light UI Theme</span>
+            <span className="switch-desc">Toggle between dark and light themes</span>
+          </div>
+          <label className="switch-toggle" style={{ width: '38px', height: '20px' }}>
+            <input type="checkbox" checked={theme === 'light'} onChange={toggleTheme} id="theme-toggle-checkbox" />
+            <span className="switch-slider" style={{ borderRadius: '20px' }}></span>
+          </label>
         </div>
       </div>
 

@@ -23,6 +23,11 @@
   --text-secondary: #8FA396;
   --text-muted: #5E7064;
   
+  --bg-hardware-panel: #121614;
+  --bg-tab-bar: rgba(20, 26, 23, 0.85);
+  --bg-control-card: rgba(255, 255, 255, 0.02);
+  --bg-input: rgba(255, 255, 255, 0.02);
+  
   /* Fonts */
   --font-family-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   
@@ -40,6 +45,32 @@
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root.light-theme {
+  --bg-main: #F0F4F1;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #E4ECE6;
+  --border-color: #CAD5CD;
+  
+  --primary: #2E7D32;
+  --primary-hover: #1B5E20;
+  --accent: #388E3C;
+  --accent-glow: rgba(56, 142, 60, 0.15);
+  --accent-light: #1B5E20;
+  
+  --text-primary: #19201A;
+  --text-secondary: #4A564E;
+  --text-muted: #78877D;
+  
+  --bg-hardware-panel: #E3EAE5;
+  --bg-tab-bar: rgba(228, 236, 230, 0.9);
+  --bg-control-card: rgba(0, 0, 0, 0.03);
+  --bg-input: rgba(0, 0, 0, 0.03);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.08);
 }
 
 /* Base Styles */
@@ -216,7 +247,7 @@ button, input, select, textarea {
 /* Phone Bottom Tab Navigator */
 .phone-tab-bar {
   height: 70px;
-  background-color: rgba(20, 26, 23, 0.85);
+  background-color: var(--bg-tab-bar);
   border-top: 1px solid var(--border-color);
   backdrop-filter: blur(16px);
   display: flex;
@@ -324,7 +355,7 @@ button, input, select, textarea {
 .hardware-panel {
   width: 480px;
   min-height: 820px;
-  background-color: #121614;
+  background-color: var(--bg-hardware-panel);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -436,7 +467,7 @@ button, input, select, textarea {
 
 /* Hardware controls list */
 .hardware-control-card {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: var(--bg-control-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 16px;
@@ -833,7 +864,7 @@ input:checked + .switch-slider:before {
 }
 
 .input-field {
-  background-color: rgba(255, 255, 255, 0.02);
+  background-color: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 12px;
